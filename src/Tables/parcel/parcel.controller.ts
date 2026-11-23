@@ -4,7 +4,7 @@ import { randomUUID } from 'crypto';
 import bcrypt from 'bcryptjs';
 import { ParcelSchema } from './parcel.schema';
 
-
+/*
 export const getAllParcels = async (req: Request, res: Response) => {
     try {
         const sql = 
@@ -27,6 +27,41 @@ export const getAllParcels = async (req: Request, res: Response) => {
         return res.status(500).json({ error: 'Internal server error' });
     }
 };
+*/
+
+export const getAllParcels = async (req: Request, res: Response) => {
+    try {
+        const sql =
+            `SELECT p.id,
+                p.trackingNumber,
+                p.weightKg,
+                p.deliveryFee,
+                p.currentStatus,
+                p.senderId,
+                u.name AS Sender_name,
+                u.email AS sender_mail,
+                pa.contactName AS pickup_User_name,
+                pa.phone AS pickup_user_phone,
+                pa.addressLine AS pickup_user_address,
+                pa.city AS pickup_user_city,
+                ra.contactName AS reciver_User_name,
+                ra.phone AS reciver_user_phone,
+                ra.addressLine AS reciver_user_address,
+                ra.city AS reciver_user_city,
+                p.expectedDeliveryAt
+                FROM PARCEL p 
+                JOIN USER u ON p.senderId= u.id 
+                LEFT JOIN ADDRESS pa ON p.pickupAddressId =pa.id 
+                LEFT JOIN ADDRESS ra ON p.recipientAddressId= ra.id;`;
+        const [rows] = await pool.query(sql);
+        return res.status(200).json({ message: 'Parcels retrieved successfully', data: rows });
+    } catch (error) {
+        console.error('Error fetching parcels:', error);
+        return res.status(500).json({ error: 'Internal server error' });
+    }
+};
+            
+
 
 export const getParcelById = async (req: Request, res: Response) => {
     const { id } = req.params;
