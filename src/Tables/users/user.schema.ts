@@ -15,8 +15,6 @@ export const UserSchema = z.object({
             /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!*?&])[A-Za-z\d@$!*?&]{8,}$/,
             'Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character'
         ),
-
-    role: z.enum(['CUSTOMER', 'RIDER', 'ADMIN', 'DISPATCHER']).default('CUSTOMER')
 });
 
 

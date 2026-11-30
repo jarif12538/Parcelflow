@@ -86,7 +86,7 @@ export const createUser = async (req: Request, res: Response) => {
     }
 
     // Validate required fields
-    const { name, email, password, role } = result.data;// Destructure the validated data
+    const { name, email, password } = result.data;// Destructure the validated data
     const accountStatus = 'ACTIVE'; // Default account status for new users
     
     // Check if the email already exists
@@ -106,10 +106,18 @@ export const createUser = async (req: Request, res: Response) => {
 
     // Generate a unique ID for the new user
     const id = randomUUID();
+    const role = 'CUSTOMER'; // Default role for new users
     
     //Insert the new user into the database
      await pool.execute(
-       'INSERT INTO `USER` (id, name, email, passwordHash, role, accountStatus) VALUES (?, ?, ?, ?, ?, ?)',
+      `INSERT INTO \`USER\` (
+       id, 
+       name, 
+       email, 
+       passwordHash, 
+       role, 
+       accountStatus) 
+      VALUES (?, ?, ?, ?, ?, ?)`,
       [
         id,
          name.trim(),
@@ -155,7 +163,7 @@ export const updateUserById = async (req: Request, res: Response) => {
       });
       return;
     }
-
+   // 
     const [existingUser] = await pool.query(
       'SELECT id FROM `USER` WHERE id = ? AND name = ?',
       [id, name]

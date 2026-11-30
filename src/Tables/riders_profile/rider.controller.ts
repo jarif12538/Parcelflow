@@ -50,7 +50,7 @@ export const createRiderProfile = async (req: Request, res: Response) => {
             return res.status(400).json({ message: 'Validation failed', errors: validation.error });
         }
 
-        const riderData = validation.data;
+        const riderData = validation.data; 
         const riderCode = riderData.riderCode
             ?? `RDR-${randomUUID().slice(0, 8).toUpperCase()}`;
 
