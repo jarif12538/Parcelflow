@@ -1,12 +1,22 @@
 import express, { Request, Response } from 'express';
 import {json} from 'body-parser';
+import { auth } from './auth';
 import cors from 'cors';
+import { toNodeHandler } from 'better-auth/node';
 
 const app = express();
 
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+    credentials: true,
+  })
+);
+app.all('/api/auth/{*any}', toNodeHandler(auth));
 
 app.use(json());
-app.use(cors());
+
+
 
 app.get('/', (req: Request, res: Response) => {
     res.json({ message: 'Hello, World!',
