@@ -70,7 +70,7 @@ export const getUserById = async (req: Request, res: Response) => {
     }
 };
 
-
+/*
 export const createUser = async (req: Request, res: Response) => {
   try {
 
@@ -149,6 +149,7 @@ export const createUser = async (req: Request, res: Response) => {
     });
   }
 };
+*/
 
 export const updateUserById = async (req: Request, res: Response) => {
   try {
