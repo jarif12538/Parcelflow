@@ -13,7 +13,7 @@ export const getUsers = async (req: Request, res: Response) => {
                 email,
                 role,
                 accountStatus,
-                emailVerifiedAt,
+                emailVerified,
                 createdAt
              FROM \`USER\``
         );
@@ -43,7 +43,7 @@ export const getUserById = async (req: Request, res: Response) => {
                 email,
                 role,
                 accountStatus,
-                emailVerifiedAt,
+                emailVerified,
                 createdAt
              FROM \`USER\`
              WHERE id = ?`,

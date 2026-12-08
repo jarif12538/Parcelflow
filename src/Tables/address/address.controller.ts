@@ -14,7 +14,6 @@ export const createAddress = async (req: Request, res: Response) => {
                 errors: validation.error.flatten()
             });
         }
-
         const { userId, ...addressData } = validation.data;
 
         // 3. Generate a unique address ID

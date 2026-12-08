@@ -9,4 +9,7 @@ export const ParcelSchema = z.object({
     expectedDeliveryAt: z.coerce.date().optional()
 });
 
+export const UserParcelSchema = ParcelSchema.omit({ senderId: true });
+
 export type ParcelInput = z.infer<typeof ParcelSchema>;
+export type UserParcelInput = z.infer<typeof UserParcelSchema>;

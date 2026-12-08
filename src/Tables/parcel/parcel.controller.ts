@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
+import { RowDataPacket } from 'mysql2/promise';
 import { pool } from '../../config/db';
-import { randomUUID } from 'crypto';
-import bcrypt from 'bcryptjs';
-import { ParcelSchema } from './parcel.schema';
+import { randomBytes, randomUUID } from 'crypto';
+import { UserParcelSchema } from './parcel.schema';
 
 /*
 export const getAllParcels = async (req: Request, res: Response) => {
@@ -123,51 +123,99 @@ export const getParcelByTrackingNumber = async (req: Request, res: Response) => 
 
 
 export const createParcel = async (req: Request, res: Response) => {
+    const senderId: unknown = res.locals.authenticatedUserId;
+    if (typeof senderId !== 'string') {
+        return res.status(401).json({ message: 'Authentication required' });
+    }
+    const senderRole: unknown = res.locals.authenticatedUserRole;
+    if (!['user', 'customer'].includes(String(senderRole).toLowerCase())) {
+        return res.status(403).json({ message: 'Only customer accounts can create parcels' });
+    }
+
+    const validationResult = UserParcelSchema.safeParse(req.body);
+    if (!validationResult.success) {
+        return res.status(400).json({
+            message: 'Validation failed',
+            errors: validationResult.error.flatten()
+        });
+    }
+
+    const {
+        pickupAddressId,
+        recipientAddressId,
+        weightKg,
+        deliveryFee,
+        expectedDeliveryAt
+    } = validationResult.data;
+    const connection = await pool.getConnection();
+    const id = randomUUID();
+    const trackingNumber = `TRK-${randomBytes(8).toString('hex').toUpperCase()}`;
+    const currentStatus = 'Pending';
+
     try {
-        const validationResult = ParcelSchema.safeParse(req.body);
-        
-        if(!validationResult.success) {
-            return res.status(400).json({ error: validationResult.error });
+        await connection.beginTransaction();
+        const [addressRows] = await connection.query<RowDataPacket[]>(
+            `SELECT id, userId FROM ADDRESS
+             WHERE id IN (?, ?)
+             FOR UPDATE`,
+            [pickupAddressId, recipientAddressId]
+        );
+        const pickup = addressRows.find((address) => address.id === pickupAddressId);
+        const recipient = addressRows.find((address) => address.id === recipientAddressId);
+        if (!pickup || !recipient) {
+            await connection.rollback();
+            return res.status(404).json({ message: 'Pickup or recipient address not found' });
+        }
+        if (pickup.userId !== senderId) {
+            await connection.rollback();
+            return res.status(403).json({ message: 'Pickup address must belong to your account' });
         }
 
+        await connection.execute(
+            `INSERT INTO PARCEL (
+                id, trackingNumber, senderId, pickupAddressId, recipientAddressId,
+                weightKg, deliveryFee, currentStatus, expectedDeliveryAt
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [
+                id,
+                trackingNumber,
+                senderId,
+                pickupAddressId,
+                recipientAddressId,
+                weightKg,
+                deliveryFee,
+                currentStatus,
+                expectedDeliveryAt ?? null
+            ]
+        );
+        await connection.execute(
+            `INSERT INTO PARCEL_EVENT
+                (id, parcelId, actorId, eventType, newStatus, publicMessage)
+             VALUES (?, ?, ?, ?, ?, ?)`,
+            [
+                randomUUID(),
+                id,
+                senderId,
+                'PARCEL_CREATED',
+                currentStatus,
+                'Your parcel request has been created and is waiting for dispatch.'
+            ]
+        );
+        await connection.execute(
+            `INSERT INTO AUDIT_LOG
+                (id, actorId, action, entityType, entityId, metadata)
+             VALUES (?, ?, ?, ?, ?, ?)`,
+            [
+                randomUUID(),
+                senderId,
+                'PARCEL_CREATED',
+                'PARCEL',
+                id,
+                JSON.stringify({ trackingNumber })
+            ]
+        );
+        await connection.commit();
 
-        const {
-            senderId,
-            pickupAddressId,
-            recipientAddressId,
-            weightKg,
-            deliveryFee,
-            expectedDeliveryAt
-        } = validationResult.data;
-
-        const id = randomUUID();
-        const trackingNumber = `TRK-${Math.floor(Math.random() * 1000000)}`;
-
-        const currentStatus = 'Pending';
-
-        const sql = `INSERT INTO PARCEL (
-        id, 
-        trackingNumber,
-        senderId, 
-        pickupAddressId, 
-        recipientAddressId, 
-        weightKg, 
-        deliveryFee, 
-        currentStatus,
-        expectedDeliveryAt)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
-
-        await pool.query(sql, [
-            id,
-            trackingNumber,
-            senderId,
-            pickupAddressId,
-            recipientAddressId,
-            weightKg,
-            deliveryFee,
-            currentStatus,
-            expectedDeliveryAt ?? null
-        ]);
         return res.status(201).json({ message: 'Parcel created successfully',
             data: {
                 id,
@@ -182,7 +230,10 @@ export const createParcel = async (req: Request, res: Response) => {
             }
         });
     } catch (error) {
+        await connection.rollback();
         console.error('Error creating parcel:', error);
         return res.status(500).json({ error: 'Internal server error' });
+    } finally {
+        connection.release();
     }
 };
