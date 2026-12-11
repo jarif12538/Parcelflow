@@ -3,7 +3,11 @@ import { PoolConnection, RowDataPacket } from 'mysql2/promise';
 import { pool } from '../config/db';
 import { ListQuery } from './admin.schema';
 
-
+//RowDataPacket হচ্ছে MySQL-এর Query Result-এর একটি Type。
+//Record<string, any>;
+//এর অর্থ হলো একটি Object, যেখানে:
+//- Key হবে String।
+//- Value যেকোনো Type-এর হতে পারবে।
 type Row = RowDataPacket & Record<string, any>;
 
 export class AdminError extends Error {
@@ -12,6 +16,7 @@ export class AdminError extends Error {
   }
 }
 export { AdminError as AdminServiceError };
+
 const activeParcel = (a: string) =>
   `LOWER(REPLACE(${a}.currentStatus, '_', ' ')) NOT IN ('delivered','cancelled','failed','delivery failed')`;
 
@@ -33,6 +38,18 @@ async function event(c: PoolConnection, parcelId: string, actor: string,
     [randomUUID(), parcelId, actor, type, oldStatus, newStatus, publicMessage, note]
   );
 }
+
+//এর কাজ হলো Database থেকে Pagination সহ Data বের করা।
+
+//ধরো তোমার Database-এ ১০০টি Parcel আছে।
+
+//কিন্তু Admin একবারে ১০টি করে দেখতে চায়।
+
+//তাহলে:
+// - Page 1 → প্রথম ১০টি
+// - Page 2 → পরবর্তী ১০টি
+// - Page 3 → পরবর্তী ১০টি
+
 async function page<T extends Row>(countSql: string, dataSql: string,
   params: unknown[], q: ListQuery) {
   const [[counts], [data]] = await Promise.all([
