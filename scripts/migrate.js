@@ -27,6 +27,9 @@ async function migrate() {
     user: env('DB_USER'),
     password: env('DB_PASSWORD') ?? env('db_password') ?? '',
     database: env('DB_NAME'),
+    ssl: {
+      minVersion: 'TLSv1.2',
+    },
   });
 
   try {
