@@ -75,6 +75,9 @@ export const createRiderProfile = async (req: Request, res: Response) => {
         if (typeof userId !== 'string') {
             return res.status(401).json({ message: 'Authentication required' });
         }
+        if (String(res.locals.authenticatedUserRole ?? '').toLowerCase() === 'admin') {
+            return res.status(403).json({ message: 'Admin accounts cannot create rider applications' });
+        }
 
         const riderData = validation.data;
         const riderCode = `RDR-${randomUUID().slice(0, 8).toUpperCase()}`;

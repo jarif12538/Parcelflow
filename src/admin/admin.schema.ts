@@ -6,7 +6,7 @@ export const listSchema = z.object({
   search: z.string().trim().max(150).optional(),
   status: z.string().trim().max(40).optional()
 });
-export const assignSchema = z.object({ riderId: z.string().uuid() });
+export const assignSchema = z.object({ riderId: z.string().min(1).max(36) });
 export const reasonSchema = z.object({ reason: z.string().trim().min(3).max(255) });
 export const approvalSchema = z.object({
   approvalStatus: z.enum(["approved", "rejected", "pending"])

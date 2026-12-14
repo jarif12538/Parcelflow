@@ -87,6 +87,8 @@ export async function dashboard() {
         FROM PARCEL_EVENT GROUP BY parcelId) activity ON activity.parcelId=p.id
       ORDER BY activity.lastActivityAt DESC,p.id DESC LIMIT 8`)
   ]);
+
+  
   const [delivered] = await pool.query<Row[]>(`SELECT COUNT(DISTINCT parcelId) count
     FROM PARCEL_EVENT WHERE LOWER(REPLACE(newStatus,'_',' '))='delivered'
     AND DATE(createdAt)=CURRENT_DATE()`);
@@ -108,7 +110,9 @@ export async function listParcels(q: ListQuery) {
     cond.push("(p.trackingNumber LIKE ? OR p.id LIKE ? OR u.name LIKE ? OR r.contactName LIKE ?)");
     const s = `%${q.search}%`; p.push(s,s,s,s);
   }
+  
   const where = cond.length ? `WHERE ${cond.join(" AND ")}` : "";
+
   const joins = `FROM PARCEL p JOIN \`USER\` u ON u.id=p.senderId
     LEFT JOIN ADDRESS r ON r.id=p.recipientAddressId`;
   return page<Row>(
@@ -496,8 +500,15 @@ export async function updateRiderAvailability(
 export async function getMyRiderAssignments(riderId: string) {
   const [rows] = await pool.query<Row[]>(`SELECT pa.id,pa.parcelId,pa.riderId,
     pa.assignedBy,pa.acceptedAt,p.trackingNumber,p.currentStatus,p.expectedDeliveryAt,
+    p.weightKg,p.deliveryFee,
+    pickup.contactName pickupContactName,pickup.phone pickupPhone,
+    pickup.addressLine pickupAddressLine,pickup.city pickupCity,
+    recipient.contactName recipientContactName,recipient.phone recipientPhone,
+    recipient.addressLine recipientAddressLine,recipient.city recipientCity,
     CASE WHEN pa.acceptedAt IS NULL THEN 'awaiting_response' ELSE 'accepted' END assignmentStatus
     FROM PARCEL_ASSIGNMENT pa JOIN PARCEL p ON p.id=pa.parcelId
+    LEFT JOIN ADDRESS pickup ON pickup.id=p.pickupAddressId
+    LEFT JOIN ADDRESS recipient ON recipient.id=p.recipientAddressId
     WHERE pa.riderId=? AND pa.rejectedAt IS NULL AND pa.unassignedAt IS NULL
       AND (pa.acceptedAt IS NULL OR ${activeParcel("p")})
     ORDER BY pa.acceptedAt IS NOT NULL,pa.id DESC`, [riderId]);

@@ -5,7 +5,11 @@ import { addressSchema } from './address.schema';
 
 export const createAddress = async (req: Request, res: Response) => {
     try {
-        // 1. Validate the address data
+        const userId: unknown = res.locals.authenticatedUserId;
+        if (typeof userId !== 'string') {
+            return res.status(401).json({ message: 'Authentication required' });
+        }
+
         const validation = addressSchema.safeParse(req.body);
 
         if (!validation.success) {
@@ -14,12 +18,10 @@ export const createAddress = async (req: Request, res: Response) => {
                 errors: validation.error.flatten()
             });
         }
-        const { userId, ...addressData } = validation.data;
+        const addressData = validation.data;
 
-        // 3. Generate a unique address ID
         const id = randomUUID();
 
-        // 4. Prepare the SQL query
         const sql = `
             INSERT INTO ADDRESS (
                 id,
@@ -33,18 +35,16 @@ export const createAddress = async (req: Request, res: Response) => {
             VALUES (?, ?, ?, ?, ?, ?, ?)
         `;
 
-        // 5. Execute the query
         await pool.execute(sql, [
             id,
             userId,
             addressData.contactName,
             addressData.phone,
-            addressData.email ?? null,
+            addressData.email || null,
             addressData.addressLine,
             addressData.city
         ]);
 
-        // 6. Send the response
         return res.status(201).json({
             message: 'Address created successfully',
             data: {
@@ -65,9 +65,17 @@ export const createAddress = async (req: Request, res: Response) => {
 
 export const getAddressesByUserId = async (req: Request, res: Response) => {
     try {
-        const userId = Array.isArray(req.params.userId)
+        const authenticatedUserId: unknown = res.locals.authenticatedUserId;
+        if (typeof authenticatedUserId !== 'string') {
+            return res.status(401).json({ message: 'Authentication required' });
+        }
+
+        const requestedUserId = Array.isArray(req.params.userId)
             ? req.params.userId[0]
             : req.params.userId;
+        if (requestedUserId !== authenticatedUserId) {
+            return res.status(403).json({ message: 'You can only view your own addresses' });
+        }
 
         const [rows] = await pool.query(
             `
@@ -83,7 +91,7 @@ export const getAddressesByUserId = async (req: Request, res: Response) => {
             WHERE userId = ?
             ORDER BY id
             `,
-            [userId]
+            [authenticatedUserId]
         );
 
         return res.status(200).json({
