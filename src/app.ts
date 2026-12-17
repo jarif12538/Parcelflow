@@ -17,10 +17,11 @@ import auditLogRoutes from './Tables/auditlog/audit.route.js';
 import adminRoutes from './admin/admin.route.js';
 
 const app = express();
+const frontendOrigin = new URL(process.env.FRONTEND_URL || 'http://localhost:3000').origin;
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+    origin: frontendOrigin,
     credentials: true,
   })
 );

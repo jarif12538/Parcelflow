@@ -3,6 +3,7 @@ import { pool } from "./config/db.js";
 import { createAuthMiddleware, APIError } from "better-auth/api";
 
 const betterAuthSecret = process.env.BETTER_AUTH_SECRET;
+const frontendOrigin = new URL(process.env.FRONTEND_URL || "http://localhost:3000").origin;
 
 if (process.env.NODE_ENV === "production" && !betterAuthSecret) {
     throw new Error("BETTER_AUTH_SECRET must be set in production.");
@@ -36,7 +37,7 @@ export const auth = betterAuth({
 
     baseURL: process.env.BACKEND_URL || "http://localhost:5000",
     secret: betterAuthSecret || "local-development-only-secret-change-before-deploy",
-    trustedOrigins: [process.env.FRONTEND_URL || "http://localhost:3000"],
+    trustedOrigins: [frontendOrigin],
 
 
     user: {
