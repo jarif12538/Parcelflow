@@ -1,5 +1,5 @@
-import app from './app';
-import { pool } from './config/db';
+import app from './app.js';
+import { pool } from './config/db.js';
 
 
 const port = process.env.PORT || 5000;

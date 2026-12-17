@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
-import { pool } from '../../config/db';
+import { pool } from '../../config/db.js';
 import { randomUUID } from 'crypto';
 import bcrypt from 'bcryptjs';
-import { UserSchema ,UserUpdateSchema } from './user.schema';
+import { UserSchema ,UserUpdateSchema } from './user.schema.js';
 
 export const getUsers = async (req: Request, res: Response) => {
     try {

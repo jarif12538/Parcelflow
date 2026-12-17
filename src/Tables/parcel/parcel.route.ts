@@ -1,6 +1,6 @@
 import {Router} from "express";
-import {createParcel, getAllParcels, getParcelById, getParcelByTrackingNumber, quoteParcel} from "./parcel.controller";
-import { requireAuthenticatedUser } from "../../admin/admin.middleware";
+import {createParcel, getAllParcels, getParcelById, getParcelByTrackingNumber, quoteParcel} from "./parcel.controller.js";
+import { requireAuthenticatedUser } from "../../admin/admin.middleware.js";
 
 const parcelRouter = Router();
 

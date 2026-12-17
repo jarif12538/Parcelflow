@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { randomUUID } from "crypto";
-import { pool } from "../../config/db";
-import { AuditLogSchema } from "./audit.schema";
+import { pool } from "../../config/db.js";
+import { AuditLogSchema } from "./audit.schema.js";
 
 // Create Audit Log
 export const createAuditLog = async (req: Request,res: Response) => {

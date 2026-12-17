@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import * as c from "./admin.controller";
+import * as c from "./admin.controller.js";
 
-import { requireAdmin } from './admin.middleware';
+import { requireAdmin } from './admin.middleware.js';
 
 const router = Router();
 

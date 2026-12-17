@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { randomUUID } from "crypto";
-import { pool } from "../../config/db";
-import { notificationSchema } from "./notification.schema";
+import { pool } from "../../config/db.js";
+import { notificationSchema } from "./notification.schema.js";
 
 
 export const createNotification = async (req: Request, res: Response) => {

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createDeliveryOtp, getDeliveryOtpById ,getDeliveryOtpByParcelId } from "./delivaryotp.controller";
+import { createDeliveryOtp, getDeliveryOtpById ,getDeliveryOtpByParcelId } from "./delivaryotp.controller.js";
 
 const router = Router();
 

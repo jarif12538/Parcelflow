@@ -1,5 +1,5 @@
 import {Router} from "express";
-import { createComplaint, getComplaints, getComplaintById, getComplaintsByParcelId } from "./complaint.controller";
+import { createComplaint, getComplaints, getComplaintById, getComplaintsByParcelId } from "./complaint.controller.js";
 
 const router = Router();
 

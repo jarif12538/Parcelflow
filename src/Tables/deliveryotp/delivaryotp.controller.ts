@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import { pool } from "../../config/db";
+import { pool } from "../../config/db.js";
 import { randomUUID } from "crypto";
-import { DeliveryOtpSchema } from "./delivaryotp.schema";
+import { DeliveryOtpSchema } from "./delivaryotp.schema.js";
 
 export const createDeliveryOtp = async (req: Request, res: Response) => {
     try {

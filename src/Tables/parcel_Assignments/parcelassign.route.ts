@@ -7,8 +7,8 @@ import {
     getMyParcelAssignmentsController,
     rejectMyParcelAssignment,
     updateMyParcelAssignmentStatus
-} from "./parcelassig.controller";
-import { requireAdmin, requireApprovedRider } from "../../admin/admin.middleware";
+} from "./parcelassig.controller.js";
+import { requireAdmin, requireApprovedRider } from "../../admin/admin.middleware.js";
 
 const router = Router();
 

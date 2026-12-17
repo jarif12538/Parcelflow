@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
-import { pool } from '../../config/db';
+import { pool } from '../../config/db.js';
 import { randomUUID } from 'crypto';
-import { AdminServiceError, updateRiderAvailability } from '../../admin/admin.service';
-import { RiderApplicationSchema, RiderAvailabilitySchema } from './rider.schema';
+import { AdminServiceError, updateRiderAvailability } from '../../admin/admin.service.js';
+import { RiderApplicationSchema, RiderAvailabilitySchema } from './rider.schema.js';
 
 export const getRiderProfilebyId = async (req: Request, res: Response) => {
     try {

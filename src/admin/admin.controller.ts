@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
-import * as s from "./admin.service";
+import * as s from "./admin.service.js";
 import {
   accountSchema,
   approvalSchema,
@@ -9,7 +9,7 @@ import {
   listSchema,
   parcelStatusSchema,
   reasonSchema
-} from "./admin.schema";
+} from "./admin.schema.js";
 
 const adminId = (res: Response) => {
   const id: unknown = res.locals.adminUserId;

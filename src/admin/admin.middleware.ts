@@ -1,8 +1,8 @@
 import { NextFunction, Request, Response } from 'express';
 import { fromNodeHeaders } from 'better-auth/node';
 import { RowDataPacket } from 'mysql2/promise';
-import { auth } from '../auth';
-import { pool } from '../config/db';
+import { auth } from '../auth.js';
+import { pool } from '../config/db.js';
 
 export async function requireAdmin(
     req: Request,

@@ -1,7 +1,7 @@
 import { Request,Response } from "express";
-import { pool } from "../../config/db";
+import { pool } from "../../config/db.js";
 import { randomUUID } from "crypto";
-import { parceventSchema } from "./parcelevent.schema";
+import { parceventSchema } from "./parcelevent.schema.js";
 
 
 export const getAllParcelevents = async (req: Request, res: Response) => {

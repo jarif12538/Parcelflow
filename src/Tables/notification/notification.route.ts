@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createNotification, getAllNotificationsById,getAllNotificationsByParcelId } from "./notification.controller";
+import { createNotification, getAllNotificationsById,getAllNotificationsByParcelId } from "./notification.controller.js";
 
 const router = Router();
 

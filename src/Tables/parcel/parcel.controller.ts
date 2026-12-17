@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
 import { RowDataPacket } from 'mysql2/promise';
-import { pool } from '../../config/db';
+import { pool } from '../../config/db.js';
 import { randomBytes, randomUUID } from 'crypto';
-import { ParcelQuoteSchema, UserParcelSchema } from './parcel.schema';
-import { calculateDeliveryFee } from '../../services/parcel-pricing/pricing';
+import { ParcelQuoteSchema, UserParcelSchema } from './parcel.schema.js';
+import { calculateDeliveryFee } from '../../services/parcel-pricing/pricing.js';
 
 /*
 export const getAllParcels = async (req: Request, res: Response) => {

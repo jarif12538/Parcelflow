@@ -1,5 +1,5 @@
 import { Request,Response } from "express";
-import { pool } from "../../config/db";
+import { pool } from "../../config/db.js";
 import {
     acceptRiderAssignment,
     AdminServiceError,
@@ -7,12 +7,12 @@ import {
     getMyRiderAssignments,
     rejectRiderAssignment,
     updateRiderParcelStatus
-} from "../../admin/admin.service";
+} from "../../admin/admin.service.js";
 import {
     parceassignlSchema,
     rejectParcelAssignmentSchema,
     riderParcelStatusSchema
-} from "./parcelassign.schema";
+} from "./parcelassign.schema.js";
 
 
 export const getParcelAssignments = async (req: Request, res: Response) => {

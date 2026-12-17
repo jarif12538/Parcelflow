@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createAuditLog, getAuditLogs, getAuditLogById, getAuditLogsByActorId,  } from "./audit.controller";
+import { createAuditLog, getAuditLogs, getAuditLogById, getAuditLogsByActorId,  } from "./audit.controller.js";
 
 const router = Router();
 

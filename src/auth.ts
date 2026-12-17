@@ -1,5 +1,5 @@
 import { betterAuth } from "better-auth";
-import { pool } from "./config/db";
+import { pool } from "./config/db.js";
 import { createAuthMiddleware, APIError } from "better-auth/api";
 
 const betterAuthSecret = process.env.BETTER_AUTH_SECRET;

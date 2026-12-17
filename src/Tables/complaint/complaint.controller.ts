@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { randomUUID } from "crypto";
-import { pool } from "../../config/db";
-import { ComplaintSchema } from "./complaint.schema";
+import { pool } from "../../config/db.js";
+import { ComplaintSchema } from "./complaint.schema.js";
 
 // Create Complaint
 export const createComplaint = async (req: Request,res: Response) => {

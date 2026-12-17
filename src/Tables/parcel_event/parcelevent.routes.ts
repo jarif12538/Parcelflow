@@ -1,6 +1,6 @@
 import { Router } from 'express';
 
-import { createParcelevent, getAllParcelevents, getParceleventById, getParceleventByParcelId } from './parcelevent.controller';
+import { createParcelevent, getAllParcelevents, getParceleventById, getParceleventByParcelId } from './parcelevent.controller.js';
 
 const router = Router();
 

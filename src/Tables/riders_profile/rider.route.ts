@@ -4,8 +4,8 @@ import {
     getMyRiderProfile,
     getRiderProfilebyId,
     updateMyRiderAvailability
-} from "./rider.controller";
-import { requireApprovedRider, requireAuthenticatedUser } from "../../admin/admin.middleware";
+} from "./rider.controller.js";
+import { requireApprovedRider, requireAuthenticatedUser } from "../../admin/admin.middleware.js";
 
 const router = Router();
 

@@ -1,8 +1,12 @@
-require('dotenv').config({ path: process.env.ENV_FILE || '.env' });
+import dotenv from 'dotenv';
+import fs from 'node:fs';
+import path from 'node:path';
+import mysql from 'mysql2/promise';
+import { fileURLToPath } from 'node:url';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const mysql = require('mysql2/promise');
+dotenv.config({ path: process.env.ENV_FILE || '.env' });
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const env = (name) => process.env[name] ?? process.env[name.toLowerCase()];
 

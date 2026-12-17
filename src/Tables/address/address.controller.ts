@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { pool } from '../../config/db';
+import { pool } from '../../config/db.js';
 import { randomUUID } from 'crypto';
-import { addressSchema } from './address.schema';
+import { addressSchema } from './address.schema.js';
 
 export const createAddress = async (req: Request, res: Response) => {
     try {

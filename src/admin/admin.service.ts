@@ -1,7 +1,7 @@
 import { randomUUID } from 'crypto';
 import { PoolConnection, RowDataPacket } from 'mysql2/promise';
-import { pool } from '../config/db';
-import { ListQuery } from './admin.schema';
+import { pool } from '../config/db.js';
+import { ListQuery } from './admin.schema.js';
 
 //RowDataPacket হচ্ছে MySQL-এর Query Result-এর একটি Type。
 //Record<string, any>;

@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
 import { RowDataPacket } from "mysql2/promise";
 import { randomUUID } from "crypto";
-import { pool } from "../../config/db";
-import { RiderLocationSchema } from "./rider.schema";
+import { pool } from "../../config/db.js";
+import { RiderLocationSchema } from "./rider.schema.js";
 
 export const createRiderLocation = async (req: Request, res: Response) => {
     const riderId: unknown = res.locals.riderUserId;

@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { createAddress,getAddressesByUserId } from './address.controller';
-import { requireAuthenticatedUser } from '../../admin/admin.middleware';
+import { createAddress,getAddressesByUserId } from './address.controller.js';
+import { requireAuthenticatedUser } from '../../admin/admin.middleware.js';
 
 const router = Router();
 

@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { createRiderLocation, getRiderLocationById, getRiderLocationByAssignmentId } from './rider.controller';
-import { requireAdmin, requireApprovedRider } from '../../admin/admin.middleware';
+import { createRiderLocation, getRiderLocationById, getRiderLocationByAssignmentId } from './rider.controller.js';
+import { requireAdmin, requireApprovedRider } from '../../admin/admin.middleware.js';
 
 const router = Router();
 router.post('/', requireApprovedRider, createRiderLocation);
