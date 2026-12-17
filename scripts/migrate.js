@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ path: process.env.ENV_FILE || '.env' });
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,7 +13,7 @@ async function migrate() {
   if (missing.length > 0) {
     throw new Error(`Missing required database environment variables: ${missing.join(', ')}`);
   }
-
+// this comes from the sql-commands.md file which contains the SQL commands to create the database schema
   const schemaPath = path.resolve(__dirname, '../sql-commands.md');
   const schema = fs.readFileSync(schemaPath, 'utf8');
   const statements = schema
