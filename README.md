@@ -16,3 +16,6 @@ environment variables for the build:
 The database and user must already exist, and the user must have permission to
 create tables. Deployments run the migration again safely because the schema
 uses `CREATE TABLE IF NOT EXISTS`.
+
+// For local development, you can run the migration manually with:
+ENV_FILE=.env.tidb npx auth@latest migrate --config ./src/auth.ts
