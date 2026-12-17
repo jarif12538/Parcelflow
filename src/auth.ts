@@ -34,9 +34,9 @@ export const auth = betterAuth({
     }),
     },
 
-    baseURL: process.env.Backend_URL || "http://localhost:5000",
+    baseURL: process.env.BACKEND_URL || "http://localhost:5000",
     secret: betterAuthSecret || "local-development-only-secret-change-before-deploy",
-    trustedOrigins: [process.env.Frontend_URL || "http://localhost:3000"],
+    trustedOrigins: [process.env.FRONTEND_URL || "http://localhost:3000"],
 
 
     user: {
